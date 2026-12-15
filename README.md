@@ -56,7 +56,7 @@ See the [full package list with rationale](brew/README.md).
 - Development: Docker Desktop
 - Productivity: Raycast, Slack, Setapp, Logi Options+
 - Security: Little Snitch, Okta Verify
-- Media: AdBlock for Safari, Dark Reader for Safari
+- Media: AdBlock for Safari
 
 ### VS Code Extensions
 Development extensions including Python, Go, Docker, GitHub integration, and Claude Code.

@@ -93,7 +93,7 @@ brew list --cask
 
 ### Mac App Store
 
-Installed via `mas`: AdBlock, Dark Reader for Safari, WhatsApp, Windows App (Microsoft remote desktop). Xcode is installed by hand, not via mas.
+Installed via `mas`: AdBlock, WhatsApp, Windows App (Microsoft remote desktop). Xcode is installed by hand, not via mas.
 
 ### VS Code extensions
 
