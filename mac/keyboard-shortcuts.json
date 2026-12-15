@@ -164,8 +164,8 @@
     },
     "com.apple.Safari": {
       "NSUserKeyEquivalents": {
-        "New DigIO Window": "@$1",
-        "New GI Window": "@$2",
+        "New Coding Window": "@$1",
+        "New DigIO Window": "@$2",
         "New Jason Feng Window": "@$0"
       }
     }
