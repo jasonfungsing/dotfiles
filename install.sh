@@ -378,6 +378,30 @@ install_terminal_dotfiles() {
 install_system_dotfiles() {
     log "Linking system dotfiles..."
     link_file "$REPO_DIR/mac/hushlogin" "$HOME/.hushlogin"
+    install_safari_focus_watcher
+    return 0
+}
+
+# Login agent that turns the Coding Focus on/off with Safari's Coding
+# profile windows (see mac/safari-focus-watcher.sh). The two shortcuts it
+# runs are not in this repo — they sync through iCloud; see mac/README.md.
+install_safari_focus_watcher() {
+    local label="com.jasonfeng.safari-focus-watcher"
+    local agent="$HOME/Library/LaunchAgents/$label.plist"
+    link_file "$REPO_DIR/mac/safari-focus-watcher.sh" "$HOME/.safari-focus-watcher.sh"
+    link_file "$REPO_DIR/mac/$label.plist" "$agent"
+    if [ "$DRY_RUN" = true ]; then
+        log "[DRY RUN] Would load launch agent $label"
+        return 0
+    fi
+    # Reload so a changed plist takes effect
+    launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+    if launchctl bootstrap "gui/$(id -u)" "$agent"; then
+        success "Loaded launch agent $label"
+    else
+        FAILED_STEPS+=("load launch agent $label")
+        echo "⚠ Failed to load launch agent $label" >&2
+    fi
     return 0
 }
 
@@ -1319,6 +1343,8 @@ run_validation() {
     v_check_symlink "$HOME/.gitignore_global" "$REPO_DIR/git/gitignore_global"
     v_check_symlink "$HOME/.copilot/settings.json" "$REPO_DIR/app/copilot/settings.json"
     v_check_symlink "$HOME/.hushlogin" "$REPO_DIR/mac/hushlogin"
+    v_check_symlink "$HOME/.safari-focus-watcher.sh" "$REPO_DIR/mac/safari-focus-watcher.sh"
+    v_check_symlink "$HOME/Library/LaunchAgents/com.jasonfeng.safari-focus-watcher.plist" "$REPO_DIR/mac/com.jasonfeng.safari-focus-watcher.plist"
     v_check_symlink "$HOME/.oh-my-zsh/custom/themes/cobalt2.zsh-theme" "$REPO_DIR/terminal/cobalt2.zsh-theme"
     v_check_symlink "$HOME/Library/Application Support/Code/User/settings.json" "$REPO_DIR/app/vscode/settings.json"
     v_check_symlink "$HOME/Library/Application Support/Code/User/keybindings.json" "$REPO_DIR/app/vscode/keybindings.json"

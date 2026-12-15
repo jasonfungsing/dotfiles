@@ -8,6 +8,8 @@ macOS system settings, preferences, and configuration files.
 - **`export-shortcuts.sh`** - Export keyboard shortcuts from system
 - **`keyboard-shortcuts.json`** - Custom keyboard shortcuts
 - **`hushlogin`** - Terminal startup message control
+- **`safari-focus-watcher.sh`** - Turns the Coding Focus on/off with Safari's Coding profile windows
+- **`com.jasonfeng.safari-focus-watcher.plist`** - Launch agent that runs the watcher at login
 - **`README.md`** - This documentation
 
 > iTerm2 settings have moved to [app/iterm2/](../app/iterm2/)
@@ -57,6 +59,29 @@ System Settings → Keyboard → Keyboard Shortcuts
 # Already symlinked by install.sh
 ls -la ~/.hushlogin
 ```
+
+---
+
+### safari-focus-watcher.sh
+**Purpose:** Keep the Coding Focus in step with Safari's Coding profile
+
+**What it does:**
+- Turns the Coding Focus on when the first Coding profile window opens
+- Turns it off when the last Coding profile window closes (or Safari quits)
+- Polls Safari's window titles every 3 seconds — Shortcuts has no per-window trigger; Safari prefixes each title with `<profile> — `
+
+`install.sh` symlinks the script to `~/.safari-focus-watcher.sh` and loads the launch agent `com.jasonfeng.safari-focus-watcher`. Two things live outside this repo:
+
+1. The two shortcuts it runs, each a single **Set Focus** action: `Coding Focus On` (turn Coding **On**) and `Coding Focus Off` (turn Coding **Off**). They sync through iCloud along with the Coding Focus itself, so a new Mac only needs them recreated if iCloud sync for Shortcuts is off
+2. Automation access — click **Allow** when macOS asks to let the watcher control Safari
+
+```bash
+# Is it running, and what has it done?
+launchctl print gui/$(id -u)/com.jasonfeng.safari-focus-watcher | grep state
+tail ~/Library/Logs/safari-focus-watcher.log
+```
+
+The profile and shortcut names can be overridden with `SAFARI_FOCUS_PROFILE`, `SAFARI_FOCUS_ON_SHORTCUT` and `SAFARI_FOCUS_OFF_SHORTCUT`.
 
 ---
 
